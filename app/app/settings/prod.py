@@ -2,7 +2,11 @@ import os
 
 import dj_database_url
 
+from .aws_secrets import load_aws_parameters
 from .common import *
+
+# Load AWS keys into memory before reading the settings
+load_aws_parameters(path="/bmtec/orgs/", region="eu-west-2")
 
 PUBLIC_DOMAIN = os.environ.get("PUBLIC_DOMAIN", "tecsolstp.com")
 BRIDGE_DOMAIN = os.environ.get("BRIDGE_DOMAIN", "bridge.tecsolstp.com")
