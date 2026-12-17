@@ -58,11 +58,9 @@ RUN adduser --disabled-password myuser
 
 RUN chown -R myuser:myuser /app
 
-RUN python manage.py collectstatic --noinput
-
 USER myuser
 
 EXPOSE 8000
 
 # Use a safe shell form to sequence migration and application boot
-CMD python manage.py migrate_schemas && gunicorn --bind 0.0.0.0:8000 app.wsgi:application
+CMD python manage.py collectstatic --noinput  && python manage.py migrate_schemas && gunicorn --bind 0.0.0.0:8000 app.wsgi:application
